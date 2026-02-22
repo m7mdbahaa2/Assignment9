@@ -9,7 +9,7 @@ router.post("/signup", async (req, res, next) => {
 
 router.post("/login", async (req, res, next) => {
   const result = await signin(req.body);
-  return successResponse({ res, data: result });
+  return successResponse({ res, data: {result} });
 });
 
 export default router;

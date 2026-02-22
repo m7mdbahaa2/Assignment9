@@ -1,10 +1,14 @@
 import { compare, hash } from "bcryptjs";
 import { userModel } from "../../DB/model/user.model.js";
-import { SALT_ROUND } from "../../../config/config.service.js";
+import {
+  Access_Token_Secret_Key,
+  SALT_ROUND,
+} from "../../../config/config.service.js";
 import {
   conflictException,
   notFoundException,
 } from "../../common/utilis/response/error.response.js";
+import jwt from "jsonwebtoken";
 
 export const signup = async (inputs) => {
   const { firstName, lastName, email, password } = inputs;
@@ -24,6 +28,8 @@ export const signup = async (inputs) => {
 export const signin = async (inputs) => {
   const { email, password } = inputs;
   const user = await userModel.findOne({ email });
+  console.log({ user });
+
   if (!user) {
     notFoundException("Invalid Data");
   }
@@ -31,5 +37,8 @@ export const signin = async (inputs) => {
   if (!(await compare(password, user.password))) {
     notFoundException("Invalid Data");
   }
-  return user;
+
+  const access_token = jwt.sign({ sub: user._id }, Access_Token_Secret_Key);
+
+  return access_token;
 };

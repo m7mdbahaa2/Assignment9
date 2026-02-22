@@ -20,11 +20,10 @@ const userSchema = new mongoose.Schema(
     email: { type: String, unique: true, required: true },
     gender: {
       type: Number,
-      enum: Object.values(genderEnum),
+      enum: Object.values(genderEnum.Male),
       default: genderEnum.Male,
     },
 
-    email: { type: String, unique: true, required: true },
     provider: {
       type: Number,
       enum: Object.values(providerEnum),
